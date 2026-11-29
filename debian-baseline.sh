@@ -1,4 +1,6 @@
 #apt-baseline.sh
+apt -y install lynis
+#requirements for lynis hardening
 apt -y install libpam-tmpdir
 apt -y install apt-listbugs
 apt -y install apt-listchanges
