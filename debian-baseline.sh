@@ -1,4 +1,10 @@
-apt-baseline.sh
+#apt-baseline.sh
+apt -y install libpam-tmpdir
+apt -y install apt-listbugs
+apt -y install apt-listchanges
+apt -y install apt-showversions
+apt -y install needrestart
+apt -y install debsums
 sshd-baseline.sh
 ig-ipset.sh
 iptables-baseline.sh
