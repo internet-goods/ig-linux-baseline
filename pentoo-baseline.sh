@@ -50,15 +50,15 @@ echo "AllowAgentForwarding NO" >> /etc/ssh/sshd_config.d/ig-pentoo-ssh.conf
 #daemons to configure
 emerge mdadm
 emerge mail-mta/sendmail
-echo net-analyzer/suricata ~amd64 >> /etc/portage/package.accept_keywords
+#echo net-analyzer/suricata ~amd64 >> /etc/portage/package.accept_keywords
 echo net-libs/libhtp ~amd64 >> /etc/portage/package.accept_keywords
 echo sec-keys/openpgp-keys-oisf >> /etc/portage/package.accept_keywords
-emerge net-analyzer/suricata
+#emerge net-analyzer/suricata
 emerge app-antivirus/clamav
 emerge sys-process/audit
 emerge net-proxy/privoxy
-rc-service privoxy start
-rc-update add privoxy
+#rc-service privoxy start
+#rc-update add privoxy
 emerge logrotate
 emerge sys-apps/smartmontools
 rc-service smartd start
@@ -117,13 +117,13 @@ emerge media-tv/v4l-utils
 emerge media-sound/audacity
 #emerge  --autounmask-write --autounmask media-sound/supercollider
 echo media-sound/supercollider ~amd64 >> /etc/portage/package.accept_keywords
-emerge supercollider
+#emerge supercollider
 emerge libheif
 emerge app-arch/bzip2
 emerge lshw
 emerge app-misc/mc
 emerge net-mail/swaks
-emerge =dev-lang/python-2*
+#emerge =dev-lang/python-2*
 emerge dev-python/pip
 emerge dev-python/notebook
 emerge dev-python/jq
