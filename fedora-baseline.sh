@@ -1,4 +1,4 @@
-dnf -y install tpm2-tools
+#dnf -y install tpm2-tools
 dnf -y install certbot
 dnf -y install postfix dovecot 
 dnf -y install apache2
