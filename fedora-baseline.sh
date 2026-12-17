@@ -19,6 +19,7 @@ dnf -y install yara
 dnf -y install iotop
 dnf -y install iftop
 dnf -y install lm_sensors
+yes|sensor-detect
 dnf -y install hddtemp
 #dnf -y install smartmontools
 dnf -y install screen
