@@ -6,7 +6,7 @@ dnf -y install mariadb-server
 #dnf -y install ipset
 dnf -y install logwatch
 dnf -y install fail2ban
-dnf -y install nextcloud
+dnf -y install nextcloud nextcloud-httpd nextcloud-mysql
 dnf -y install htop
 #dnf -y install psacct
 #dnf -y install audit
@@ -23,6 +23,7 @@ dnf -y install hddtemp
 #dnf -y install smartmontools
 dnf -y install screen
 dnf -y install alpine
+dnf -y install nmap
 dnf install rng-tools
 systemctl enable --now rngd
 
