@@ -1,7 +1,7 @@
 #dnf -y install tpm2-tools
 dnf -y install certbot
 dnf -y install postfix dovecot 
-dnf -y install httpd
+dnf -y install httpd mod_ssl
 dnf -y install mariadb-server
 #dnf -y install ipset
 dnf -y install logwatch
