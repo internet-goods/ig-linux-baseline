@@ -23,6 +23,15 @@ dnf -y install hddtemp
 #dnf -y install smartmontools
 dnf -y install screen
 dnf -y install alpine
+dnf install rng-tools
+systemctl enable --now rngd
+
+dnf install kernel-devel-matched kernel-headers
+# dnf install https://developer.download.nvidia.com/compute/nvidia-driver/<driver-version>/local_installers/nvidia-driver-local-repo-<distribution>-<driver-version>-1.0-1.<arch>.rpm
+dnf install \
+  https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \
+  https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+
 #dnf -y install icewm
 bash cron-baseline.sh
 bash modprobe-baseline.sh
