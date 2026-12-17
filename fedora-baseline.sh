@@ -3,6 +3,8 @@ dnf -y install certbot
 dnf -y install postfix dovecot 
 dnf -y install httpd mod_ssl
 dnf -y install mariadb-server
+systemctl enable mysql
+systemctl start mysql
 #dnf -y install ipset
 dnf -y install logwatch
 dnf -y install fail2ban
@@ -13,6 +15,8 @@ dnf -y install htop
 dnf -y install clamav
 dnf -y install opendkim
 dnf -y install coturn
+systemctl enable coturn
+systemctl start coturn
 #dnf -y install tigervnc vncserver
 #dnf -y install jre
 dnf -y install yara
@@ -25,6 +29,8 @@ dnf -y install hddtemp
 dnf -y install screen
 dnf -y install alpine
 dnf -y install nmap
+dnf -y install lynis
+dnf -y install ollama
 dnf install rng-tools
 systemctl enable --now rngd
 firewall-cmd --permanent --add-service=http
