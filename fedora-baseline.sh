@@ -26,7 +26,12 @@ dnf -y install alpine
 dnf -y install nmap
 dnf install rng-tools
 systemctl enable --now rngd
-
+firewall-cmd --permanent --add-service=http
+firewall-cmd --permanent --add-service=https
+firewall-cmd --permanent --add-service=smtp
+firewall-cmd --permanent --add-service=smtps
+firewall-cmd --permanent --add-service=imaps
+firewall-cmd --reload
 dnf install kernel-devel-matched kernel-headers
 # dnf install https://developer.download.nvidia.com/compute/nvidia-driver/<driver-version>/local_installers/nvidia-driver-local-repo-<distribution>-<driver-version>-1.0-1.<arch>.rpm
 dnf install \
