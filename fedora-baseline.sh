@@ -31,6 +31,8 @@ dnf -y install alpine
 dnf -y install nmap
 dnf -y install lynis
 dnf -y install ollama
+dnf swap nano-default-editor vim-default-editor
+
 dnf install rng-tools
 systemctl enable --now rngd
 firewall-cmd --permanent --add-service=http
