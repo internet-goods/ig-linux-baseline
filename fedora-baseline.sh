@@ -31,7 +31,9 @@ dnf -y install screen
 dnf -y install alpine
 dnf -y install nmap
 dnf -y install lynis
-dnf -y install ollama
+dnf -y install git
+dnf -y install pocl clinfo hashcat
+dnf -y imstall vim
 dnf swap nano-default-editor vim-default-editor
 
 dnf install rng-tools
