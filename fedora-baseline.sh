@@ -10,6 +10,7 @@ dnf -y install logwatch
 dnf -y install fail2ban
 dnf -y install nextcloud nextcloud-httpd nextcloud-mysql
 dnf -y install htop
+dmf -y install sysstat
 #dnf -y install psacct
 #dnf -y install audit
 dnf -y install clamav
