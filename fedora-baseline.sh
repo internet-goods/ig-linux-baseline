@@ -41,6 +41,7 @@ firewall-cmd --permanent --add-service=https
 firewall-cmd --permanent --add-service=smtp
 firewall-cmd --permanent --add-service=smtps
 firewall-cmd --permanent --add-service=imaps
+firewall-cmd --set-log-denied=all
 firewall-cmd --reload
 dnf install kernel-devel-matched kernel-headers
 # dnf install https://developer.download.nvidia.com/compute/nvidia-driver/<driver-version>/local_installers/nvidia-driver-local-repo-<distribution>-<driver-version>-1.0-1.<arch>.rpm
@@ -56,4 +57,5 @@ bash sysctl-baseline.sh
 bash systemctl-baseline.sh
 cp .vimrc /root
 cp issue /etc/issue
-cp iosue.net /etc/issue.net
+cp issue.net /etc/issue.net
+
