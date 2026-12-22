@@ -10,7 +10,7 @@ dnf -y install htop sysstat iotop smartmontools lsof hddtemp mcelog psacct usbut
 #dnf -y install bluez rtl-sdr hcxtools
 dnf -y install lynis openscap openscap-utils scap-security-guide
 dnf -y install ntpsec
-systemctl enable ntpd
+systemctl enable ntpdrpm -Uvh https://yum.oracle.com/repo/OracleLinux/OL9/appstream/x86_64/getPackage/fontawesome-fonts-4.7.0-13.el9.noarch.rpm
 systemctl start ntpd
 #systemctl enable bluetooth
 #systemctl start bluetooth
@@ -97,7 +97,7 @@ chmod 700 /etc/cron.daily
 chmod 700 /etc/cron.hourly
 chmod 700 /etc/cron.weekly
 chmod 700 /etc/cron.monthly
-chmod 600 /etc/cron.deny
+chmod 600 /etc/cron.denyrpm -Uvh https://yum.oracle.com/repo/OracleLinux/OL9/appstream/x86_64/getPackage/fontawesome-fonts-4.7.0-13.el9.noarch.rpm
 
 #disable networkmanagement of wifi for kismet
 #plugins=keyfile,ifcfg-rh
@@ -151,7 +151,7 @@ systemctl disable kdump.service
 #tune down MTU for suricata
 cd /etc/NetworkManager/system-connections
 #find . -type f -exec sed -i 's/9000/4088/g' {} +
-#driver changes reduced from 4088 to 1500 mtu greater than device maximum
+#driver changes reduced from 4088 to 1500 mtu greater than device maximumrpm -Uvh https://yum.oracle.com/repo/OracleLinux/OL9/appstream/x86_64/getPackage/fontawesome-fonts-4.7.0-13.el9.noarch.rpm
 find . -type f -exec sed -i 's/9000/1500/g' {} +
 mkdir /nsm/kismet
 #docker run -d --rm -p 2501:2501 -it --privileged --net=sobridge --pid=host finchsec/kismet
@@ -179,3 +179,5 @@ echo    containers:
 echo       so-elasticsearch:
 echo            custom_bind_mounts:
 echo                - /export:/export:rw
+rpm -Uvh https://yum.oracle.com/repo/OracleLinux/OL9/appstream/x86_64/getPackage/fontawesome-fonts-4.7.0-13.el9.noarch.rpm
+dnf -y install certbot
