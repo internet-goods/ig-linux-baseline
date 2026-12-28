@@ -35,8 +35,9 @@ dnf -y install git
 dnf -y install pocl clinfo hashcat
 dnf -y imstall vim
 dnf swap nano-default-editor vim-default-editor
-
-dnf install rng-tools
+dnf -y install rtl-sdr
+dnf -y install rng-tools #rngd[1477]: [rtlsdr]: Initialized
+sed -i 's/ -x rtlsdr//g' /etc/sysconfig/rngd
 systemctl enable --now rngd
 firewall-cmd --permanent --add-service=http
 firewall-cmd --permanent --add-service=https
