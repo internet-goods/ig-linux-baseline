@@ -34,6 +34,7 @@ dnf -y install lynis
 dnf -y install git
 dnf -y install pocl clinfo hashcat
 dnf -y imstall vim
+dnf -y install python3-pip uv
 dnf swap nano-default-editor vim-default-editor
 dnf -y install rtl-sdr
 dnf -y install rng-tools #rngd[1477]: [rtlsdr]: Initialized
