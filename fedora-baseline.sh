@@ -66,3 +66,4 @@ cp issue /etc/issue
 cp issue.net /etc/issue.net
 echo "* hard core 0" > /etc/security/limits.d/ig-baseline.conf
 echo "* soft core 0" >> /etc/security/limits.d/ig-baseline.conf
+sed -i 's/UMASK\t\t022/UMASK\t\t027/g' /etc/login.defs
