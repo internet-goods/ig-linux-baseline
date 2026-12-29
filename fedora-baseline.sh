@@ -1,4 +1,5 @@
 dnf -y install sysstat
+dnf -y install rkhunter
 dnf -y install pdftk
 dnf -y install certbot
 dnf -y install postfix dovecot 
