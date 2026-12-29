@@ -69,3 +69,9 @@ echo "* hard core 0" > /etc/security/limits.d/ig-baseline.conf
 echo "* soft core 0" >> /etc/security/limits.d/ig-baseline.conf
 sed -i 's/UMASK\t\t022/UMASK\t\t027/g' /etc/login.defs
 echo "PASS_MIN_DAYS 1" >> /etc/login.defs
+echo "install dccp /bin/true" >>  /etc/modprobe.d/ig-baseline.conf
+echo "install sctp /bin/true" >>  /etc/modprobe.d/ig-baseline.conf
+echo "install rds /bin/true" >>  /etc/modprobe.d/ig-baseline.conf
+echo "install tipc /bin/true" >>  /etc/modprobe.d/ig-baseline.conf
+echo "install firewire-ohci /bin/true" >>  /etc/modprobe.d/ig-baseline.conf
+echo "install firewire-sbp2 /bin/true" >>  /etc/modprobe.d/ig-baseline.conf
