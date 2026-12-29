@@ -67,3 +67,6 @@ cp issue.net /etc/issue.net
 echo "* hard core 0" > /etc/security/limits.d/ig-baseline.conf
 echo "* soft core 0" >> /etc/security/limits.d/ig-baseline.conf
 sed -i 's/UMASK\t\t022/UMASK\t\t027/g' /etc/login.defs
+echo "SHA_CRYPT_MIN_ROUNDS 800000" >> /etc/login.defs
+echo "SHA_CRYPT_MAX_ROUNDS 900000" >> /etc/login.defs
+echo "PASS_MIN_DAYS 1" >> /etc/login.defs
