@@ -64,4 +64,5 @@ bash systemctl-baseline.sh
 cp .vimrc /root
 cp issue /etc/issue
 cp issue.net /etc/issue.net
-
+echo "* hard core 0" > /etc/security/limits.d/ig-baseline.conf
+echo "* soft core 0" >> /etc/security/limits.d/ig-baseline.conf
