@@ -32,7 +32,7 @@ cp audit.rules /etc/audit
 sed -i 's/false/true/g' /etc/default/sysstat
 sed -i 's/22/27/g' /etc/login.defs
 echo "SHA_CRYPT_MIN_ROUNDS 800000" >> /etc/login.defs
-echo "SHA_CRYPT_MAX_ROUNDS 900000" >> /etc/login.defs/etc/systemd/journald.conf
+echo "SHA_CRYPT_MAX_ROUNDS 900000" >> /etc/login.defs
 echo "PASS_MIN_DAYS 1" >> /etc/login.defs
 echo umask 022 > /etc/profile.d/debian-baseline.sh
 
