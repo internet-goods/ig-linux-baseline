@@ -37,6 +37,7 @@ dnf -y imstall vim
 dnf -y install python3-pip uv
 dnf swap nano-default-editor vim-default-editor
 dnf -y install rtl-sdr
+dnf -y install php-pecl-apcu php-pecl-redis redis
 dnf -y install rng-tools #rngd[1477]: [rtlsdr]: Initialized
 sed -i 's/ -x rtlsdr//g' /etc/sysconfig/rngd
 systemctl enable --now rngd
