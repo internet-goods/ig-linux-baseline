@@ -1,3 +1,7 @@
+systemctl stop avahi-daemon.service avahi-daemon.socket
+systemctl disable avahi-daemon.service avahi-daemon.socket
+systemctl mask avahi-daemon.service avahi-daemon.socket
+
 dnf -y install sysstat
 dnf -y install rkhunter
 dnf -y install pdftk
@@ -8,8 +12,6 @@ dnf -y install mariadb-server
 systemctl enable mysql
 systemctl start mysql
 #dnf -y install ipset
-
-
 dnf -y install nextcloud nextcloud-httpd nextcloud-mysql
 dnf -y install htop
 dmf -y install sysstat
