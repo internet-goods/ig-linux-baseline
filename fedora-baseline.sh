@@ -8,8 +8,8 @@ dnf -y install mariadb-server
 systemctl enable mysql
 systemctl start mysql
 #dnf -y install ipset
-dnf -y install logwatch
-dnf -y install fail2ban
+
+
 dnf -y install nextcloud nextcloud-httpd nextcloud-mysql
 dnf -y install htop
 dmf -y install sysstat
@@ -75,3 +75,47 @@ echo "install rds /bin/true" >>  /etc/modprobe.d/ig-baseline.conf
 echo "install tipc /bin/true" >>  /etc/modprobe.d/ig-baseline.conf
 echo "install firewire-ohci /bin/true" >>  /etc/modprobe.d/ig-baseline.conf
 echo "install firewire-sbp2 /bin/true" >>  /etc/modprobe.d/ig-baseline.conf
+
+
+dnf -y install logwatch
+dnf -y install fail2ban
+systemctl enable fail2ban
+cat <<'EOF' > /etc/fail2ban/jail.d/jail.local
+[DEFAULT]
+ignoreip          = 127.0.0.1/8 ::1 YOUR.STATIC.IP
+bantime           = 24h
+findtime          = 1h
+maxretry          = 3
+bantime.increment = true
+bantime.factor    = 2
+bantime.maxtime   = 4w
+
+[postfix]
+enabled  = true
+port     = smtp,465,submission
+filter   = postfix[mode=aggressive]
+logpath  = /var/log/mail.log
+maxretry = 2
+findtime = 1h
+bantime  = 24h
+
+[postfix-rbl]
+enabled  = true
+port     = smtp,465,submission
+filter   = postfix[mode=rbl]
+logpath  = /var/log/mail.log
+maxretry = 1
+findtime = 6h
+bantime  = 48h
+
+[dovecot]
+enabled  = true
+port     = pop3,pop3s,imap,imaps,sieve
+filter   = dovecot[mode=aggressive]
+logpath  = /var/log/mail.log
+maxretry = 3
+findtime = 1h
+bantime  = 24h
+EOF
+
+
