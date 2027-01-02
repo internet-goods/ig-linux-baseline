@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+set -u
+
+LOCKFILE="/run/clamscan-daily.lock"
+QUARANTINE_DIR="/var/quarantine/clamav"
+LOGFILE="/var/log/clamav/cron-daily.log"
+SCAN_TARGETS=(/)
+
+mkdir -p "$QUARANTINE_DIR" "$(dirname "$LOGFILE")"
+chmod 0700 "$QUARANTINE_DIR"
+
+# Prevent overlapping runs if a previous scan is still active
+exec 9>"$LOCKFILE"
+if ! flock -n 9; then
+    echo "$(date -Is) SKIP: another clamscan job is already running" >> "$LOGFILE"
+    exit 0
+fi
+
+# Skip if clamscan is not installed
+command -v clamscan >/dev/null 2>&1 || exit 0
+
+{
+    echo "=== $(date -Is) Starting daily clamscan ==="
+    nice -n 19 ionice -c 3 clamscan \
+        --recursive \
+        --infected \
+        --move="$QUARANTINE_DIR" \
+        --exclude-dir='^/proc/' \
+        --exclude-dir='^/sys/' \
+        --exclude-dir='^/dev/' \
+        --exclude-dir='^/run/' \
+        --max-filesize=250M \
+        --max-scansize=500M \
+        "${SCAN_TARGETS[@]}"
+    rc=$?
+
+    case "$rc" in
+        0)
+            echo "=== $(date -Is) Clean (exit 0) ==="
+            ;;
+        1)
+            echo "=== $(date -Is) ALERT: Infected file(s) moved to $QUARANTINE_DIR (exit 1) ==="
+            # Optional: trigger logger/syslog or mail alert here
+            logger -t clamscan-daily "ALERT: Malware quarantined in $QUARANTINE_DIR"
+            ;;
+        2)
+            echo "=== $(date -Is) ERROR: Scan completed with errors (exit 2) ==="
+            logger -t clamscan-daily "ERROR: clamscan exited with status 2; check $LOGFILE"
+            ;;
+        *)
+            echo "=== $(date -Is) UNEXPECTED exit code: $rc ==="
+            ;;
+    esac
+} >> "$LOGFILE" 2>&1
+
+exit 0
