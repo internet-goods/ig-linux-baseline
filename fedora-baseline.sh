@@ -15,7 +15,7 @@ dnf -y install htop
 dmf -y install sysstat
 #dnf -y install psacct
 #dnf -y install audit
-dnf -y install clamav
+
 dnf -y install opendkim
 dnf -y install coturn
 systemctl enable coturn
@@ -76,7 +76,7 @@ echo "install tipc /bin/true" >>  /etc/modprobe.d/ig-baseline.conf
 echo "install firewire-ohci /bin/true" >>  /etc/modprobe.d/ig-baseline.conf
 echo "install firewire-sbp2 /bin/true" >>  /etc/modprobe.d/ig-baseline.conf
 
-
+#optional defenses
 dnf -y install logwatch
 dnf -y install fail2ban
 systemctl enable fail2ban
@@ -118,4 +118,6 @@ findtime = 1h
 bantime  = 24h
 EOF
 
-
+dnf -y install clamav clamav-freshclam
+systemctl enable clamav-freshclam
+cp igclamscan /etc/cron.daily
